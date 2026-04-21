@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  --color-brand-blue: #0a2351;
+  --color-brand-green: #2ecc71;
+  --color-brand-gold: #d4af37;
+  --color-brand-cream: #fcfaf2;
+
+  --shadow-gold-glow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-cream text-brand-blue;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .gold-glow {
+    @apply shadow-gold-glow border border-brand-gold;
+  }
+
+  .partner-logo {
+    @apply grayscale opacity-60 transition-all duration-300;
+  }
+
+  .partner-logo:hover {
+    @apply grayscale-0 opacity-100 scale-105 border border-brand-gold p-1 rounded-sm;
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
